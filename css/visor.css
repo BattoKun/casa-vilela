@@ -1,0 +1,83 @@
+:root {
+  --ink: #1f1b16;
+  --claro: #fffaf3;
+  --mute: #5f574c;
+  --line: rgba(31, 27, 22, 0.16);
+  --acc: #9a5b32;
+  --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--ink); color: var(--ink); font: 15px/1.4 var(--sans); }
+body { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); height: 100vh; height: 100dvh; }
+:focus-visible { outline: 3px solid #e0a070; outline-offset: 2px; }
+
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: calc(8px + var(--safe-t)) 10px 8px;
+  background: var(--ink);
+}
+.marca { flex: 1 1 0; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; line-height: 1.2; }
+.marca a { color: var(--claro); text-decoration: none; }
+.tabs, .laminas { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.tabs::-webkit-scrollbar, .laminas::-webkit-scrollbar { display: none; }
+/* En el celu los tabs van en su propia fila. */
+.tabs { position: relative; order: 5; flex: 1 1 100%; margin: 0 -10px; padding: 3px 10px; }
+.tabs button, .laminas button, .btn, .version select, .zoom button {
+  min-height: 40px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0 14px;
+  font: 600 14px/1 var(--sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tabs button { flex: none; background: transparent; color: var(--claro); border-color: rgba(255, 250, 243, 0.35); }
+.tabs button[aria-selected="true"] { background: var(--claro); color: var(--ink); border-color: var(--claro); }
+.btn, .version select { background: rgba(255, 250, 243, 0.14); color: var(--claro); }
+.version select { padding: 0 10px; }
+.version option { color: var(--ink); background: #fff; }
+.btn { display: inline-flex; align-items: center; text-decoration: none; }
+
+.escena { position: relative; min-height: 0; background: #cfd8de; outline: none; }
+#modelo { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.plano { position: absolute; inset: 0; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); background: #fff; }
+.plano > * { grid-column: 1; }
+.laminas { grid-row: 1; position: relative; padding: 8px 10px; background: #f4efe6; border-bottom: 1px solid var(--line); }
+.laminas button { flex: none; min-height: 36px; background: #fff; color: var(--ink); border-color: var(--line); }
+.laminas button[aria-pressed="true"] { background: var(--acc); color: #fff; border-color: var(--acc); }
+.lienzo { grid-row: 2; position: relative; overflow: hidden; touch-action: none; cursor: grab; background: #fff; }
+.lienzo:active { cursor: grabbing; }
+.lienzo:focus-visible { outline-offset: -3px; }
+.lienzo img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; pointer-events: none; }
+.zoom { grid-row: 2; place-self: end; z-index: 2; display: grid; gap: 6px; padding: 10px; }
+.zoom button { min-width: 44px; min-height: 44px; padding: 0 6px; border-radius: 12px; background: var(--ink); color: var(--claro); }
+.zoom button:not(:last-child) { font-size: 22px; }
+.pie { grid-row: 3; margin: 0; padding: 8px 12px calc(8px + var(--safe-b)); font-size: 13px; color: var(--mute); background: #f4efe6; border-top: 1px solid var(--line); }
+.pie a { color: #7d4520; white-space: nowrap; }
+.estado {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--claro);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+noscript { color: var(--claro); padding: 16px; }
+
+@media (min-width: 900px) {
+  .barra { flex-wrap: nowrap; padding: 10px 16px; }
+  .marca { flex: none; margin-right: 10px; }
+  .tabs { order: 0; flex: 1 1 auto; margin: 0; padding: 3px; }
+}

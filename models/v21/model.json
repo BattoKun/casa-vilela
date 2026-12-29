@@ -1,0 +1,33 @@
+{
+  "version": "v21",
+  "date": "2026-12-23",
+  "author": "dueño del proyecto, con otra IA",
+  "notes": "Modelo 3D interactivo v21 de Casa Vilela. Entrada única HTML con Three.js. Incluye dollhouse, recorrido, muebles, persianas y radiadores. No trae geometría eléctrica propia.",
+  "entry": "index.html",
+  "assets": [],
+  "layers": {
+    "general": {
+      "mode": "native",
+      "notes": "El HTML del modelo es el plano general 3D."
+    },
+    "electrica": {
+      "mode": "overlay",
+      "notes": "El modelo no dibuja bocas eléctricas. El visor superpone puntos aproximados desde la planilla CSV."
+    },
+    "calefaccion": {
+      "mode": "native",
+      "toggle": "tHeat",
+      "notes": "Grupo de radiadores del modelo, interruptor #tHeat."
+    },
+    "otros": {
+      "mode": "native",
+      "toggles": ["tFurn", "tPers", "tRoof", "tLab"],
+      "notes": "Muebles, persianas, techo y etiquetas. Demolición y corte de aberturas siguen en 2D."
+    }
+  },
+  "api": {
+    "setLayer": false,
+    "postMessage": false,
+    "compat": "window.__casa y checkboxes #tHeat #tFurn #tPers #tRoof #tLab"
+  }
+}

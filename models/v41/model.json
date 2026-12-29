@@ -1,0 +1,14 @@
+{
+  "version": "v41",
+  "date": "2026-12-28",
+  "author": "dueño del proyecto, con Claude",
+  "notes": "Cocina en U con barra y terminaciones de los renders del 28/12, cajón de durlock con luces sobre las alacenas, baño en suite con ducha a ras del piso, bañera en el baño común, dormitorio de los chicos y sala de juegos reordenados, y aberturas con las medidas del 28/12. Sirve para visualizar: no reemplaza los planos ni sirve para construir.",
+  "entry": "index.html",
+  "assets": [],
+  "layers": {
+    "general": { "mode": "native", "notes": "Recorrido y dollhouse, con plantas, accesos y capas en el panel del modelo." },
+    "electrica": { "mode": "none", "notes": "No está en el 3D. Ver el plano 2D en planos/index.json." },
+    "calefaccion": { "mode": "native", "toggle": "tHeat", "notes": "Radiadores y toalleros. Ver también el plano 2D." },
+    "otros": { "mode": "native", "toggles": ["tFurn", "tPers", "tRoof", "tLab"], "notes": "Muebles, persianas, techo y etiquetas." }
+  }
+}

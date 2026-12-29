@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "kdf": "PBKDF2-SHA256",
+  "iteraciones": 600000,
+  "sal": "kg+YeSIHRKwhZPyfoMl3PQ==",
+  "llave": "YM0t6JRBKTkaUl9mDpdnucRgbT0Os2L+If8vfXlbvvb4RLVPtwCcCY2wnVbVxifvBJLlG4fMbryr1dVr"
+}

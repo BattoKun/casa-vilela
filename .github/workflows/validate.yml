@@ -1,0 +1,22 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validar modelos, planos, documentos, tamaños y privacidad
+        run: python3 scripts/validate_repo.py
+
+      - name: Armar el sitio y revisar que no haya documentos en claro
+        run: bash scripts/armar_sitio.sh

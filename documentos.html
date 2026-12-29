@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Documentos de Casa Vilela, con clave.">
+  <meta name="robots" content="noindex">
+  <title>Casa Vilela · documentos</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="cerrado">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="./" data-nav>
+        <span class="brand-kicker">Volver al modelo 3D</span>
+        <span class="brand-name">Documentos</span>
+      </a>
+      <form class="search" id="search-form" role="search">
+        <label class="sr-only" for="q">Buscar artefactos</label>
+        <input id="q" name="q" type="search" placeholder="Buscar planos, renders, presupuestos…" autocomplete="off" enterkeyhint="search">
+      </form>
+      <button type="button" class="btn btn-ghost" id="salir">Salir</button>
+    </div>
+  </header>
+  <section class="clave" id="clave" aria-labelledby="clave-titulo" hidden>
+    <h1 id="clave-titulo">Documentos con clave</h1>
+    <p class="muted">Escribí la clave para ver el archivo de la obra. Se recuerda hasta que cierres la pestaña.</p>
+    <form id="clave-form">
+      <label for="clave-input">Clave</label>
+      <input id="clave-input" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" aria-describedby="clave-error">
+      <button type="submit" class="btn" id="clave-boton">Entrar</button>
+      <p class="clave-error" id="clave-error" role="alert"></p>
+    </form>
+  </section>
+  <noscript><p class="main">Para abrir los documentos hace falta JavaScript.</p></noscript>
+  <main id="contenido" class="main" tabindex="-1"></main>
+  <footer class="foot">
+    <p><a href="./">Abrir el modelo 3D</a></p>
+  </footer>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-bar">
+      <p id="lightbox-title" class="lightbox-title"></p>
+      <div class="lightbox-actions">
+        <button type="button" class="btn btn-ghost" id="lb-zoom-out" aria-label="Alejar">−</button>
+        <button type="button" class="btn btn-ghost" id="lb-zoom-in" aria-label="Acercar">+</button>
+        <button type="button" class="btn btn-ghost" id="lb-reset" aria-label="Ver la imagen entera">Todo</button>
+        <a class="btn btn-ghost" id="lb-open" href="#" target="_blank" rel="noopener">Abrir</a>
+        <button type="button" class="btn" id="lb-close">Cerrar</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lb-stage" tabindex="0">
+      <img id="lb-img" alt="" draggable="false">
+    </div>
+  </div>
+  <script src="js/markdown.js"></script>
+  <script src="js/zoom.js"></script>
+  <script src="js/clave.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

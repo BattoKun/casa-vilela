@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Modelo 3D navegable y planos 2D de Casa Vilela.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1f1b16">
+  <title>Casa Vilela · modelo 3D y planos</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/visor.css">
+</head>
+<body>
+  <header class="barra">
+    <h1 class="marca"><a href="./">Casa Vilela</a></h1>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Modelo 3D y planos"></div>
+    <label class="version" id="version-caja">
+      <span class="sr-only" id="version-texto">Versión del modelo</span>
+      <select id="version"></select>
+    </label>
+    <a class="btn" href="documentos.html">Documentos</a>
+  </header>
+  <main class="escena" id="escena" role="tabpanel" tabindex="-1">
+    <iframe id="modelo" title="Modelo 3D de Casa Vilela" allow="fullscreen" hidden></iframe>
+    <section class="plano" id="plano" hidden>
+      <div class="laminas" id="laminas" role="group" aria-label="Láminas"></div>
+      <div class="lienzo" id="lienzo" tabindex="0" role="group" aria-label="Plano. Flechas para mover, más y menos para el zoom, cero para verlo entero.">
+        <img id="plano-img" alt="" draggable="false">
+      </div>
+      <div class="zoom" role="group" aria-label="Zoom">
+        <button type="button" id="z-mas" aria-label="Acercar">+</button>
+        <button type="button" id="z-menos" aria-label="Alejar">−</button>
+        <button type="button" id="z-todo" aria-label="Ver el plano entero">Todo</button>
+      </div>
+      <p class="pie" id="pie"></p>
+    </section>
+    <div class="estado" id="estado" role="status" hidden></div>
+  </main>
+  <noscript>Este sitio necesita JavaScript.</noscript>
+  <script src="js/zoom.js"></script>
+  <script src="js/visor.js"></script>
+</body>
+</html>

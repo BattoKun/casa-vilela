@@ -1,0 +1,60 @@
+{
+  "planos": [
+    {
+      "id": "general",
+      "titulo": "Planta general",
+      "tipo": "arquitectura",
+      "version": "v1",
+      "fecha": "2026-12-28",
+      "nota": "Base de trabajo sin firma profesional. No sirve para construir: medir en obra.",
+      "laminas": [
+        { "titulo": "Planta baja", "archivo": "planos/v1/planta-general.webp" },
+        { "titulo": "Locales y aberturas", "archivo": "planos/v1/planta-locales.svg" },
+        { "titulo": "Planta alta (estimada)", "archivo": "planos/v1/planta-alta.svg" }
+      ]
+    },
+    {
+      "id": "electrico",
+      "titulo": "Eléctrico",
+      "tipo": "eléctrica",
+      "version": "v1",
+      "fecha": "2026-12-28",
+      "nota": "Propuesta sin firma. La valida un electricista matriculado antes de ejecutar.",
+      "laminas": [
+        { "titulo": "Tomas y equipos", "archivo": "planos/v1/electrico-tomas.svg" },
+        { "titulo": "Luces y llaves", "archivo": "planos/v1/electrico-luces.svg" },
+        { "titulo": "Oficina de arriba", "archivo": "planos/v1/electrico-planta-alta.svg" },
+        { "titulo": "Planilla 1", "archivo": "planos/v1/electrico-planilla-1.svg" },
+        { "titulo": "Planilla 2", "archivo": "planos/v1/electrico-planilla-2.svg" },
+        { "titulo": "Planilla 3", "archivo": "planos/v1/electrico-planilla-3.svg" }
+      ]
+    },
+    {
+      "id": "calefaccion",
+      "titulo": "Calefacción",
+      "tipo": "calefacción",
+      "version": "v1",
+      "fecha": "2026-12-28",
+      "nota": "Anteproyecto. Lo valida un gasista o instalador matriculado antes de ejecutar.",
+      "archivo": "planos/v1/calefaccion.svg"
+    },
+    {
+      "id": "cocina",
+      "titulo": "Cocina",
+      "tipo": "detalle",
+      "version": "v1",
+      "fecha": "2026-12-28",
+      "nota": "Las medidas de los muebles las rectifica en obra quien fabrique. Anafe y horno: definidos a gas el 28/12.",
+      "archivo": "planos/v1/cocina.svg"
+    },
+    {
+      "id": "banos",
+      "titulo": "Baños",
+      "tipo": "detalle",
+      "version": "v1",
+      "fecha": "2026-12-28",
+      "nota": "Base de trabajo sin firma profesional. Medir en obra antes de comprar.",
+      "archivo": "planos/v1/banos.svg"
+    }
+  ]
+}

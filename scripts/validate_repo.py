@@ -19,6 +19,7 @@ LAYER_NAMES = ("general", "electrica", "calefaccion", "otros")
 LAYER_MODES = {"native", "overlay", "fallback", "none"}
 SKIP_DIRS = {".git", "_site", "node_modules"}
 PLANO_EXT = {".svg", ".webp", ".png"}
+PLANO_HTML = re.compile(r"(?:planos/v\d+/)?[a-z0-9-]+\.html")
 # Extensiones que solo tienen sentido en Documentos: en el repo van encriptadas.
 DOC_EXT = {".pdf", ".csv", ".xlsx", ".xls", ".docx", ".jpg", ".jpeg"}
 TEXT_EXT = {
@@ -138,12 +139,24 @@ def check_planos() -> None:
                 fail(f"plano {pid}: version debe ser vN")
             if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(v.get("fecha"))):
                 fail(f"plano {pid}: fecha debe ser AAAA-MM-DD")
-            hojas = v.get("laminas") or [{"titulo": p.get("titulo"), "archivo": v.get("archivo")}]
+            if str(v.get("archivo") or "").endswith(".html"):
+                if v.get("laminas"):
+                    fail(f"plano {pid}: un HTML no lleva laminas")
+                hojas = [{"titulo": p.get("titulo"), "archivo": v.get("archivo")}]
+            else:
+                hojas = v.get("laminas") or [{"titulo": p.get("titulo"), "archivo": v.get("archivo")}]
             for h in hojas:
                 rel = str(h.get("archivo") or "")
                 path = ROOT / rel
                 if not h.get("titulo"):
                     fail(f"plano {pid}: lámina sin titulo ({rel})")
+                if rel.endswith(".html"):
+                    if not PLANO_HTML.fullmatch(rel) or not path.is_file():
+                        fail(f"plano {pid}: no existe el HTML {rel!r} (usar nombre.html o planos/vN/nombre.html)")
+                        continue
+                    if path.stat().st_size > MAX_PLANO:
+                        fail(f"{rel}: supera 1 MB")
+                    continue
                 if not re.fullmatch(r"planos/v\d+/[a-z0-9-]+\.[a-z]+", rel) or not path.is_file():
                     fail(f"plano {pid}: no existe el archivo {rel!r} (usar planos/vN/nombre.svg)")
                     continue

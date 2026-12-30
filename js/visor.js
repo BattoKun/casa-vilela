@@ -38,7 +38,7 @@
     return res.json();
   }
   function fecha(iso) { return String(iso || "").split("-").reverse().join("/"); }
-  function corta(v) { return (v.id || v.version) + " · " + fecha(v.date || v.fecha).replace(/\d\d(\d\d)$/, "$1"); }
+  function corta(v) { return (v.version || v.id) + " · " + fecha(v.date || v.fecha).replace(/\d\d(\d\d)$/, "$1"); }
   function opciones(lista, elegida) {
     version.replaceChildren(...lista.map((o) => new Option(o.texto, o.id, false, o.id === elegida)));
     versionCaja.hidden = lista.length < 2;

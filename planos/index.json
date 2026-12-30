@@ -17,16 +17,24 @@
       "id": "electrico",
       "titulo": "Eléctrico",
       "tipo": "eléctrica",
-      "version": "v1",
-      "fecha": "2026-12-28",
-      "nota": "Propuesta sin firma. La valida un electricista matriculado antes de ejecutar.",
-      "laminas": [
-        { "titulo": "Tomas y equipos", "archivo": "planos/v1/electrico-tomas.svg" },
-        { "titulo": "Luces y llaves", "archivo": "planos/v1/electrico-luces.svg" },
-        { "titulo": "Oficina de arriba", "archivo": "planos/v1/electrico-planta-alta.svg" },
-        { "titulo": "Planilla 1", "archivo": "planos/v1/electrico-planilla-1.svg" },
-        { "titulo": "Planilla 2", "archivo": "planos/v1/electrico-planilla-2.svg" },
-        { "titulo": "Planilla 3", "archivo": "planos/v1/electrico-planilla-3.svg" }
+      "version": "v5",
+      "fecha": "2026-12-30",
+      "nota": "Propuesta interactiva sin firma. La valida un electricista matriculado antes de ejecutar.",
+      "archivo": "plano-electrico.html",
+      "anteriores": [
+        {
+          "version": "v1",
+          "fecha": "2026-12-28",
+          "nota": "Propuesta sin firma. La valida un electricista matriculado antes de ejecutar.",
+          "laminas": [
+            { "titulo": "Tomas y equipos", "archivo": "planos/v1/electrico-tomas.svg" },
+            { "titulo": "Luces y llaves", "archivo": "planos/v1/electrico-luces.svg" },
+            { "titulo": "Oficina de arriba", "archivo": "planos/v1/electrico-planta-alta.svg" },
+            { "titulo": "Planilla 1", "archivo": "planos/v1/electrico-planilla-1.svg" },
+            { "titulo": "Planilla 2", "archivo": "planos/v1/electrico-planilla-2.svg" },
+            { "titulo": "Planilla 3", "archivo": "planos/v1/electrico-planilla-3.svg" }
+          ]
+        }
       ]
     },
     {

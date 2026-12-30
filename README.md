@@ -5,7 +5,7 @@ Sitio estático en GitHub Pages: [https://battokun.github.io/casa-vilela/](https
 | Parte | Dónde está | Quién la ve |
 |---|---|---|
 | Modelo 3D | `models/vNN/`, registrado en `models/index.json` | Cualquiera con el link |
-| Planos 2D | `planos/vN/`, registrados en `planos/index.json` | Cualquiera con el link |
+| Planos 2D | `planos/vN/` o un HTML registrado en `planos/index.json` | Cualquiera con el link |
 | Documentos | `docs/`, encriptados | Quien tenga la clave |
 
 El modelo usa Three.js desde un CDN: hace falta internet.
@@ -19,7 +19,8 @@ Los planos se mueven con los dedos, el mouse o el teclado (flechas, `+`, `-` y `
 Links directos:
 
 - `#vista=3d&modelo=v21`
-- `#vista=electrico&lamina=2`
+- `#vista=electrico`
+- `#vista=electrico&version=v1&lamina=2`, para una versión anterior de un plano
 - `#vista=calefaccion&version=v1`, para una versión anterior de un plano
 
 Los links viejos con `#capa=` siguen abriendo el tab que corresponde.
@@ -42,6 +43,8 @@ Los links viejos con `#capa=` siguen abriendo el tab que corresponde.
 ```
 
 Si un plano tiene varias hojas, en lugar de `archivo` lleva `laminas`, una lista de `{ "titulo", "archivo" }`.
+
+Un plano HTML interactivo se registra igual, con `"archivo": "nombre.html"` o `"archivo": "planos/vN/nombre.html"`. El visor lo muestra en un iframe dentro del tab. No lleva `laminas`. Máximo 1 MB.
 
 Para una versión nueva no pises el archivo: subilo a `planos/v2/`, cambiá `version`, `fecha` y `archivo`, y pasá los datos anteriores a `anteriores`. Aparece un selector de versión en el tab.
 

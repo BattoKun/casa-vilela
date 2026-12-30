@@ -1,6 +1,6 @@
 (function () {
   const $ = (id) => document.getElementById(id);
-  const tabs = $("tabs"), escena = $("escena"), iframe = $("modelo"), plano = $("plano");
+  const tabs = $("tabs"), escena = $("escena"), iframe = $("modelo"), plano = $("plano"), planoHtml = $("plano-html");
   const img = $("plano-img"), laminas = $("laminas"), pie = $("pie"), estado = $("estado");
   const version = $("version"), versionTexto = $("version-texto"), versionCaja = $("version-caja");
   const zoom = window.VilelaZoom($("lienzo"), img);
@@ -11,7 +11,9 @@
   let modelos = { versions: [] };
   let planos = [];
   let modeloCargado = "";
+  let htmlCargado = "";
   let turno = 0;
+  function esHtml(v) { return String((v && v.archivo) || "").endsWith(".html"); }
 
   function leerHash() {
     const q = new URLSearchParams(location.hash.replace(/^#/, ""));
@@ -70,6 +72,7 @@
   async function mostrar3D(pedido) {
     const esta = ++turno;
     plano.hidden = true;
+    planoHtml.hidden = true;
     iframe.hidden = false;
     const v = modelos.versions.find((m) => m.id === pedido) || modelos.versions.find((m) => m.id === modelos.latest);
     versionTexto.textContent = "Versión del modelo";
@@ -105,12 +108,34 @@
     });
   }
 
-  function mostrarPlano(p, pedido) {
+  function mostrarHtml(p, v, versiones) {
     ++turno;
     iframe.hidden = true;
-    plano.hidden = false;
+    plano.hidden = true;
+    planoHtml.hidden = false;
+    versionTexto.textContent = "Versión del plano";
+    opciones(versiones.map((o) => ({ id: o.version, texto: corta(o) })), v.version);
+    const datos = { vista: p.id };
+    if (v !== p) datos.version = v.version;
+    escribirHash(datos);
+    planoHtml.title = p.titulo + " " + v.version;
+    if (htmlCargado !== v.archivo) {
+      avisar("Cargando el plano…");
+      htmlCargado = v.archivo;
+      planoHtml.src = v.archivo;
+    } else {
+      avisar("");
+    }
+  }
+
+  function mostrarPlano(p, pedido) {
     const versiones = [p].concat(p.anteriores || []);
     const v = versiones.find((o) => o.version === pedido.version) || p;
+    if (esHtml(v)) { mostrarHtml(p, v, versiones); return; }
+    ++turno;
+    iframe.hidden = true;
+    planoHtml.hidden = true;
+    plano.hidden = false;
     const hojas = v.laminas || [{ titulo: p.titulo, archivo: v.archivo }];
     const n = Math.min(pedido.lamina, hojas.length);
     const hoja = hojas[n - 1];
@@ -163,6 +188,8 @@
 
   img.addEventListener("load", () => { if (!plano.hidden) avisar(""); });
   img.addEventListener("error", () => { if (!plano.hidden) avisar("No se pudo cargar el plano."); });
+  planoHtml.addEventListener("load", () => { if (!planoHtml.hidden) avisar(""); });
+  planoHtml.addEventListener("error", () => { if (!planoHtml.hidden) avisar("No se pudo cargar el plano."); });
   $("z-mas").onclick = zoom.acercar;
   $("z-menos").onclick = zoom.alejar;
   $("z-todo").onclick = zoom.todo;
@@ -181,7 +208,7 @@
   });
   version.addEventListener("change", () => {
     const actual = leerHash();
-    if (plano.hidden) ir({ vista: "3d", modelo: version.value });
+    if (!iframe.hidden) ir({ vista: "3d", modelo: version.value });
     else ir({ vista: actual.vista, lamina: 1, version: version.value });
   });
   window.addEventListener("hashchange", () => ir(leerHash()));

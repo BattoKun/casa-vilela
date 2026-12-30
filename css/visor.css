@@ -45,7 +45,8 @@ body { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); heigh
 .btn { display: inline-flex; align-items: center; text-decoration: none; }
 
 .escena { position: relative; min-height: 0; background: #cfd8de; outline: none; }
-#modelo { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+#modelo, #plano-html { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+#plano-html { background: #f4f5f6; }
 .plano { position: absolute; inset: 0; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); background: #fff; }
 .plano > * { grid-column: 1; }
 .laminas { grid-row: 1; position: relative; padding: 8px 10px; background: #f4efe6; border-bottom: 1px solid var(--line); }
